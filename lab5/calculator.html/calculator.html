@@ -1,0 +1,61 @@
+<html>
+<head>
+    <title>Web-калькулятор</title>
+    <style>
+        body { background: #F0F0F0; font-family: Arial; padding: 20px; }
+        .container { max-width: 800px; margin: 0 auto; background: white; padding: 20px; border-radius: 10px; }
+        table { margin: 0 auto; border-collapse: collapse; width: 100%; }
+        td { border: 1px solid #999; padding: 5px; text-align: center; }
+        input[type="text"] { width: 95%; padding: 5px; text-align: right; }
+        input[type="button"] { background: #4CAF50; color: white; padding: 5px 10px; border: none; border-radius: 3px; cursor: pointer; width: 100%; }
+        .btn-red { background: #f44336; }
+        .btn-blue { background: #2196F3; }
+        .btn-orange { background: #FF9800; }
+    </style>
+    <script>
+        function calc(op) {
+            var a = +document.form1.T1.value;
+            var b = +document.form1.T2.value;
+            var res = 0;
+            switch(op) {
+                case '+': res = a + b; break;
+                case '-': res = a - b; break;
+                case '*': res = a * b; break;
+                case '/': if (b == 0) { alert("Делить на ноль нельзя!"); return; } res = a / b; break;
+                case 'pow': res = Math.pow(a, b); break;
+                case 'abs': res = Math.abs(a); break;
+                case 'sqrt': if (a < 0) { alert("Нельзя извлечь корень!"); return; } res = Math.sqrt(a); break;
+                case 'exp': res = Math.exp(a); break;
+                case 'ln': if (a <= 0) { alert("Логарифм из <=0!"); return; } res = Math.log(a); break;
+                case 'sin': res = Math.sin(a); break;
+                case 'cos': res = Math.cos(a); break;
+                case 'tg': res = Math.tan(a); break;
+                case 'ctg': if (Math.tan(a) == 0) { alert("Котангенс из 0!"); return; } res = 1 / Math.tan(a); break;
+            }
+            document.form1.T3.value = res;
+        }
+        function tochnost() { var t = prompt("Точность:", "2"); document.form1.T3.value = (+document.form1.T3.value).toFixed(+t); }
+        function steer() { document.form1.T1.value = 0; document.form1.T2.value = 0; document.form1.T3.value = 0; }
+        function okrugl(op) {
+            var a = +document.form1.T3.value;
+            if (op == 'ceil') document.form1.T3.value = Math.ceil(a);
+            if (op == 'floor') document.form1.T3.value = Math.floor(a);
+            if (op == 'round') document.form1.T3.value = Math.round(a);
+        }
+    </script>
+</head>
+<body>
+    <div class="container">
+        <h1 align="center">Web-калькулятор</h1>
+        <form name="form1">
+            <table border="1">
+                <tr><td colspan="2"><input type="text" name="T1" value="0"></td><td colspan="2"><input type="text" name="T2" value="0"></td><td colspan="2"><input type="text" name="T3" value="0" readonly></td></tr>
+                <tr><td><input type="button" value="+" onclick="calc('+')"></td><td><input type="button" value="-" onclick="calc('-')"></td><td><input type="button" value="*" onclick="calc('*')"></td><td><input type="button" value="/" onclick="calc('/')"></td><td><input type="button" value="X^Y" onclick="calc('pow')"></td><td><input type="button" value="|X|" onclick="calc('abs')"></td></tr>
+                <tr><td><input type="button" value="√X" onclick="calc('sqrt')"></td><td><input type="button" value="exp" onclick="calc('exp')"></td><td><input type="button" value="ln" onclick="calc('ln')"></td><td><input type="button" value="sin" onclick="calc('sin')"></td><td><input type="button" value="cos" onclick="calc('cos')"></td><td><input type="button" value="tg" onclick="calc('tg')"></td></tr>
+                <tr><td><input type="button" value="ctg" onclick="calc('ctg')"></td><td><input type="button" value="Точность" onclick="tochnost()" class="btn-blue"></td><td><input type="button" value="ceil" onclick="okrugl('ceil')" class="btn-orange"></td><td><input type="button" value="floor" onclick="okrugl('floor')" class="btn-orange"></td><td><input type="button" value="round" onclick="okrugl('round')" class="btn-orange"></td><td><input type="button" value="CE" onclick="steer()" class="btn-red"></td></tr>
+            </table>
+        </form>
+        <p align="center"><a href="file:///C:/Users/Са/Documents/lab5/index.html/index.html">На главную</a></p>
+    </div>
+</body>
+</html>
